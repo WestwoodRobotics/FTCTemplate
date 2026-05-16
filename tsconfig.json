@@ -15,11 +15,12 @@
     "isolatedModules": true,
     "resolveJsonModule": true,
     "typeRoots": [
-      "client/src/types"
+      "src/types"
     ],
   },
   "include": [
     "src/**/*",
-    "src/types"
-, "public", "public"  ],
+    "src/types",
+    "public"
+  ]
 }
