@@ -13,7 +13,7 @@ const Nav: Component = () => {
       <div class="flex justify-between align-center desktop-only">
         <div class="dropdown">
           <button>Programs {cheveron_down()}</button>
-          <div class="gap"></div> {/*lazy*/}
+          <div class="gap"></div>
           <div class="items">
             <a class="flex g-2 align-center" href="/ftc">
               <p class="txt-light">FTC</p>
@@ -30,7 +30,7 @@ const Nav: Component = () => {
         </div>
         <div class="dropdown">
           <button>Resources {cheveron_down()}</button>
-          <div class="gap"></div> {/*lazy*/}
+          <div class="gap"></div>
           <div class="items">
             <a class="txt-light" href="/calendars/club">
               Club Calendar

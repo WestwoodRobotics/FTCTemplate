@@ -22,9 +22,7 @@ const FTC: Component = () => {
               2019, and currently fosters 4 different teams.
             </p>
           </div>
-          {/* <div class="bg-light p-3 r-2">
-            <img src={ftc}/>
-          </div> */}
+          
         </div>
       </section>
 

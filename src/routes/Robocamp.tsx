@@ -19,9 +19,7 @@ const Robocamp: Component = () => {
               Applications will reopen in late <br /> Spring of 2026.
             </small>
           </div>
-          {/* <div>
-            <img src="/imgs/robocamp.webp" class="r-2" alt="Robocamp 2024"/>
-          </div> */}
+          
         </div>
       </section>
       <Footer />
