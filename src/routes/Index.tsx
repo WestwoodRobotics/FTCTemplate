@@ -7,8 +7,8 @@ import Nav from "../components/Nav";
 import Cover from "../components/Cover";
 
 import { typeWriter } from "../utils/typeWriter";
-import { insta, youtube } from "../icons";
-import { instagram_url, youtube_url, email } from "../../config.json";
+import { insta, youtube, github } from "../icons";
+import { instagram_url, youtube_url, github_url, email } from "../../config.json";
 
 const App: Component = () => {
   const wordList = ["Robots", "Memories", "Leaders"];
@@ -36,6 +36,9 @@ const App: Component = () => {
               </a>
               <a href={youtube_url} target="_blank">
                 <span class="badge outline">{youtube()}</span>
+              </a>
+              <a href={github_url} target="_blank">
+                <span class="badge outline">{github()}</span>
               </a>
             </div>
             <h1>
