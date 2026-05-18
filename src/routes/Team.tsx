@@ -17,6 +17,7 @@ import varun from "/imgs/officers/varun.png";
 import aanya from "/imgs/officers/aanya.png";
 import saanvi from "/imgs/officers/saanvi.png";
 import reesha from "/imgs/officers/reesha.png";
+import evan from "/imgs/officers/evan.png";
 
 import manisha from "/imgs/booster/manisha.webp";
 import sheri from "/imgs/booster/sheri.webp";
@@ -68,9 +69,10 @@ const frcCards: TeamCard[] = [
 ];
 
 const ftcCards: TeamCard[] = [
+  { titleLines: ["FTC Director /", "18886 Atlatl Captain"], nameLines: ["Dalia", "Ahmed"], image: dalia },
+  { titleLines: ["FTC Awards", "Director"], nameLines: ["Evan", "Martinez"], image: evan },
   { titleLines: ["20240 Slingshot", "Captain"], nameLines: ["Saanvi", "Bhosekar"], image: saanvi },
   { titleLines: ["17113 Hunga Munga", "Captain"], nameLines: ["Arnav", "Saraf"], image: arnav },
-  { titleLines: ["18886 Atlatl", "Captain"], nameLines: ["Dalia", "Ahmed"], image: dalia },
 ];
 
 const boosterCards: TeamCard[] = [
