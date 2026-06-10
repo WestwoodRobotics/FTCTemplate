@@ -83,10 +83,36 @@ const boosterCards: TeamCard[] = [
   { titleLines: ["FTC Coordinator"], nameLines: ["Sheri", "Sundstrom"], image: sheri },
 ];
 
+const mentorsCards: TeamCard[] = [
+  { titleLines: ["Head Coach/", "Program Lead"], nameLines: ["Sarah", "Carvajal"] },
+  { titleLines: ["Lead Mentor/", "GEMS League Commissioner"], nameLines: ["Joshua", "Eversmann"] },
+  { titleLines: ["Hardware/Software", "Mentor"], nameLines: ["Himanshu", "Save"] },
+  { titleLines: ["FTC", "Coach"], nameLines: ["Krystal", "Nguyen"] },
+  { titleLines: ["Impact", "Mentor"], nameLines: ["Rebecca", "Phillips"] },
+
+
+
+];
+
 const Team: Component = () => {
   return (
     <>
       <Nav />
+      <section>
+        <div class="item-top-center flex justify-center align-center w-100">
+          <h2>
+            <span class="txt-i txt-acc">Mentors</span>
+          </h2>
+        </div>
+        <div class="item-center flex col g-4">
+          <div id="officers-grid">
+            {mentorsCards.map((card) => (
+              <Card {...card} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="exec-officers">
         <div class="item-top-center flex justify-center align-center w-100">
           <h2>

@@ -1415,7 +1415,7 @@ section#hero {
 
 #officers-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 230px));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 280px));
   justify-content: center;
   gap: 1rem;
 }
