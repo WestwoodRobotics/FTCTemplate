@@ -962,6 +962,84 @@ section#hero .txt-acc {
   line-height: 1.15;
 }
 
+.officer-section-heading {
+  margin-bottom: 0.35rem;
+}
+
+.officer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+  text-align: center;
+}
+
+.officer-year-dropdown {
+  position: relative;
+  z-index: 20;
+}
+
+.officer-year-button,
+.officer-year-menu button {
+  cursor: pointer;
+  font-family: "Poppins";
+  font-size: 0.78rem;
+}
+
+.officer-year-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 8rem;
+  min-height: 2.1rem;
+  padding: 0.32rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--acc-s);
+}
+
+.officer-year-button svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.officer-year-dropdown.open .officer-year-button svg {
+  transform: rotate(180deg);
+}
+
+.officer-year-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  display: flex;
+  min-width: 100%;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.25);
+}
+
+.officer-year-menu button {
+  padding: 0.38rem 0.55rem;
+  border-radius: 0.4rem;
+  color: var(--txt-light);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.officer-year-menu button:hover,
+.officer-year-menu button.active {
+  background: var(--acc-s);
+  color: var(--txt);
+}
+
 /* Gaps */
 .g-1 {
   gap: 0.25rem;
@@ -1171,6 +1249,133 @@ nav > div:first-child a:hover {
 #hero {
   min-height: fit-content;
   grid-template-rows: 5rem 1fr 0;
+}
+
+.program-page {
+  width: 100%;
+}
+
+.frc-page {
+  height: calc(100vh - 5.25rem);
+  overflow: hidden;
+}
+
+.program-hero {
+  position: relative;
+  display: flex;
+  min-height: 34rem;
+  margin: 0;
+  padding: 0 1rem;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.frc-page .program-hero {
+  height: 100%;
+  min-height: 0;
+}
+
+.program-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.48) 58%, var(--bg) 100%),
+    radial-gradient(ellipse at center, rgba(203, 86, 39, 0.24), transparent 58%);
+}
+
+.program-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 8rem;
+  z-index: 2;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to bottom, transparent, black 68%);
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+.program-carousel {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0.62;
+}
+
+.program-carousel-track {
+  display: flex;
+  width: max-content;
+  height: min(26rem, 62vh);
+  gap: 1rem;
+  animation: program-carousel-scroll 38s linear infinite;
+}
+
+.ftc-page .program-carousel-track {
+  animation-duration: 48s;
+}
+
+.program-carousel-slide {
+  width: clamp(18rem, 42vw, 42rem);
+  height: 100%;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--acc-s);
+}
+
+.frc-page .program-carousel-slide {
+  width: clamp(22rem, 54vw, 54rem);
+}
+
+.program-carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.program-hero-content {
+  display: flex;
+  max-width: 46rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 3;
+  padding: 1.25rem;
+  text-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.8);
+}
+
+.program-hero-content h1,
+.program-hero-content h2 {
+  line-height: 1;
+}
+
+.program-hero-content p {
+  max-width: 42rem;
+  color: var(--txt);
+}
+
+.program-content {
+  margin-top: 0;
+}
+
+@keyframes program-carousel-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 #disarm {
