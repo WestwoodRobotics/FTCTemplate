@@ -2,7 +2,6 @@ import type { Component } from "solid-js";
 
 import Footer from "../components/Footer";
 import Nav from "../components/Nav";
-
 const Robocamp: Component = () => {
   return (
     <>
@@ -19,7 +18,6 @@ const Robocamp: Component = () => {
               Applications will reopen in late <br /> Spring of 2026.
             </small>
           </div>
-          
         </div>
       </section>
       <Footer />

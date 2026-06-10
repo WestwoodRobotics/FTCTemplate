@@ -4,7 +4,12 @@ import ftc from "/assets/ftc_2026.webp";
 import slingshotLogo from "/imgs/ftc/slingshot.png";
 import hungaLogo from "/imgs/ftc/hungamunga.png";
 import atlatlLogo from "/imgs/ftc/atatl.png";
-
+import ftcGroup1 from "/imgs/team_photos/ftc_Group.png";
+import ftcGroup2 from "/imgs/team_photos/ftc_Group2.png";
+import ftcGroup3 from "/imgs/team_photos/atlatl_team.jpg";
+import ftcRobot1 from "/imgs/slingshot_robot.jpg";
+import ftcRobot2 from "/imgs/hungamunga_robot.jpg";
+import ftcRobot3 from "/imgs/atlatl_robot.jpg";
 import Footer from "../components/Footer";
 import Nav from "../components/Nav";
 
@@ -55,6 +60,14 @@ const FTC: Component = () => {
           </div>
         </div>
       </section>
+      <div style={{display: "flex","flex-wrap": "wrap",gap: "15px","justify-content": "center"}}>
+          <img src={ftcGroup1} alt="FTC Slingshot Photo" style={{"max-width": "300px", width: "100%", height:"auto"}}class="rounded" />
+          <img src={ftcGroup2} alt="FTC Hunga Munga Photo" style={{"max-width": "435px", width: "100%", height:"auto"}}class="rounded" />
+          <img src={ftcGroup3} alt="FTC AtlAtl Photo" style={{"max-width": "300px", width: "100%", height:"auto"}}class="rounded" />
+          <img src={ftcRobot1} alt="FTC Slingshot Robot Photo" style={{"max-width": "285px", width: "100%", height:"auto"}}class="rounded" />
+          <img src={ftcRobot2} alt="FTC Hunga Munga RobotPhoto" style={{"max-width": "220px", width: "100%", height:"auto"}}class="rounded" />
+          <img src={ftcRobot3} alt="FTC AtlAtl Robot Photo" style={{"max-width": "310px", width: "100%", height:"auto"}}class="rounded" />
+        </div>
       <Footer />
     </>
   );

@@ -1,7 +1,9 @@
 import type { Component } from "solid-js";
 
 import disarm from "/imgs/DISARM_SIDEWAYS.png";
-import frc from "/imgs/team_photos/frc_Group.png";
+import frc from "/imgs/team_photos/frc_Group2.png";
+import robot from "/imgs/frc_Robot1.jpg";
+import alliance from "/imgs/team_photos/frc_Alliance.png";
 import Footer from "../components/Footer";
 import Nav from "../components/Nav";
 
@@ -32,7 +34,12 @@ const FRC: Component = () => {
             teaching engineering and Lego Robotics at elementary and middle
             schools around Round Rock ISD.
           </p>
-          <img src={frc} alt="FRC Team Photo" class="w-full rounded" />
+          <br/>
+          <div style={{display: "flex","flex-wrap": "wrap",gap: "10px","justify-content": "center"}}>
+          <img src={frc} alt="FRC Team Photo" style={{"max-width": "400px", width: "100%", height:"auto"}}class="rounded" />
+          <img src={robot} alt="FRC Robot Photo" style={{"max-width": "355px", width: "100%", height:"auto"}}class="rounded" />
+          <img src={alliance} alt="FRC Robot Photo" style={{"max-width": "355px", width: "100%", height:"auto"}}class="rounded" />
+          </div>        
         </div>
       </section>
       <Footer />
