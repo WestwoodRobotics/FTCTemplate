@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 
 import disarm from "/imgs/DISARM_SIDEWAYS.png";
-
+import frc from "/imgs/team_photos/frc_Group.png";
 import Footer from "../components/Footer";
 import Nav from "../components/Nav";
 
@@ -32,6 +32,7 @@ const FRC: Component = () => {
             teaching engineering and Lego Robotics at elementary and middle
             schools around Round Rock ISD.
           </p>
+          <img src={frc} alt="FRC Team Photo" class="w-full rounded" />
         </div>
       </section>
       <Footer />
