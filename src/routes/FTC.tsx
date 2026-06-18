@@ -68,19 +68,19 @@ const FTC: Component = () => {
               <h2>Hunga Munga</h2>
               <p>17113</p>
             </div>
-            <div class="team tomahawk">
+            <div class="team atlatl">
               <img class="team-logo" src={atlatlLogo} alt="Atlatl logo" />
               <h2>Atlatl</h2>
               <p>18886</p>
             </div>
-            <div class="team boomerang">
+            <div class="team kunai">
               <img
                 class="team-logo"
                 src="https://upload.wikimedia.org/wikipedia/en/a/a2/FIRST_Logo.svg"
                 alt="Kunai placeholder"
               />
               <h2>Kunai</h2>
-              <p>--</p>
+              <p>35779</p>
             </div>
           </div>
         </section>

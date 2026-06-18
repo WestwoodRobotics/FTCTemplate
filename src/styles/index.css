@@ -1592,9 +1592,9 @@ section#hero {
 /* Override colored team card backgrounds for FTC page and increase logo rounding */
 #ftc-team-grid .team,
 #ftc-team-grid .team.slingshot,
-#ftc-team-grid .team.tomahawk,
+#ftc-team-grid .team.atlatl,
 #ftc-team-grid .team.hunga-munga,
-#ftc-team-grid .team.boomerang {
+#ftc-team-grid .team.kunai {
   background: transparent;
 }
 
@@ -1606,7 +1606,7 @@ section#hero {
   background: rgb(118, 8, 208);
 }
 
-.tomahawk {
+.atlatl {
   background: rgb(17, 18, 31);
 }
 
@@ -1614,7 +1614,7 @@ section#hero {
   background: rgb(198, 45, 187);
 }
 
-.boomerang {
+.kunai {
   background: rgb(210, 122, 15);
 }
 
