@@ -14,32 +14,37 @@ const sponsors: Sponsor[] = [
 ];
 
 const SponsorCard = (props: Sponsor) => (
-  <a class="card fill officer-card" href={props.href} target="_blank" rel="noopener noreferrer">
-    <img class="officer-photo" src={props.image} alt={props.name} />
+  <a class="sponsor-card" href={props.href} target="_blank" rel="noopener noreferrer">
+    <img src={props.image} alt={props.name} />
+    <span>{props.name}</span>
   </a>
 );
 
 const Sponsors: Component = () => {
   return (
     <>
-      <section id="hero">
-        <Nav />
-        <div class="flex align-center justify-center txt-center item-center">
-          <div class="flex col txt-center g-2 py-3">
-            <h1>Sponsors</h1>
-            <p class="txt-light">Our generous sponsors and partners.</p>
+      <Nav />
+      <main>
+        <section class="page-hero compact-hero">
+          <div class="section-inner">
+            <div class="page-heading">
+              <p class="eyebrow">Partners</p>
+              <h1>Sponsors</h1>
+              <p class="lede">Our generous sponsors and partners.</p>
+            </div>
           </div>
-        </div>
-      </section>
-      <section>
-        <div class="item-center flex col g-4">
-          <div id="sponsors-grid">
-            {sponsors.map((s) => (
-              <SponsorCard {...s} />
-            ))}
+        </section>
+
+        <section class="content-section">
+          <div class="section-inner">
+            <div id="sponsors-grid" class="sponsor-grid">
+              {sponsors.map((s) => (
+                <SponsorCard {...s} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
       <Footer />
     </>
   );

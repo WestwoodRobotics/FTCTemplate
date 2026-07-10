@@ -5,31 +5,31 @@ import Nav from "../components/Nav";
 
 import { cheveron_down } from "../icons";
 
+import aanya from "/imgs/officers/aanya.png";
+import arhaan2025 from "/imgs/officers/arhaan-2025.webp";
+import archit2025 from "/imgs/officers/archit-2025.webp";
 import arnav from "/imgs/officers/arnav.png";
 import dalia from "/imgs/officers/dalia.png";
+import evan from "/imgs/officers/evan.png";
+import iris2025 from "/imgs/officers/iris-2025.webp";
 import ishaan from "/imgs/officers/ishaan.png";
+import jining2025 from "/imgs/officers/jining-2025.webp";
 import misha from "/imgs/officers/misha.png";
+import aubrey2025 from "/imgs/officers/nerd-2025.webp";
 import nishka from "/imgs/officers/nishka.png";
+import rayan2025 from "/imgs/officers/rayan-2025.webp";
+import reesha from "/imgs/officers/reesha.png";
 import reett from "/imgs/officers/reett.png";
 import rithwik from "/imgs/officers/rithwik.png";
+import saanvi from "/imgs/officers/saanvi.png";
+import shrika2025 from "/imgs/officers/shrika-2025.webp";
 import shubh from "/imgs/officers/shubh.png";
 import varun from "/imgs/officers/varun.png";
-import aanya from "/imgs/officers/aanya.png";
-import saanvi from "/imgs/officers/saanvi.png";
-import reesha from "/imgs/officers/reesha.png";
-import evan from "/imgs/officers/evan.png";
-import archit2025 from "/imgs/officers/archit-2025.webp";
-import arhaan2025 from "/imgs/officers/arhaan-2025.webp";
-import iris2025 from "/imgs/officers/iris-2025.webp";
-import jining2025 from "/imgs/officers/jining-2025.webp";
-import aubrey2025 from "/imgs/officers/nerd-2025.webp";
-import rayan2025 from "/imgs/officers/rayan-2025.webp";
-import shrika2025 from "/imgs/officers/shrika-2025.webp";
 import varun2025 from "/imgs/officers/varun-2025.webp";
 
 import manisha from "/imgs/booster/manisha.webp";
-import sheri from "/imgs/booster/sheri.webp";
 import meha from "/imgs/booster/meha.webp";
+import sheri from "/imgs/booster/sheri.webp";
 import shilpa from "/imgs/booster/shilpa.webp";
 import sridevi from "/imgs/booster/sridevi.webp";
 
@@ -47,27 +47,32 @@ type OfficerCardsByGroup = {
   ftc: TeamCard[];
 };
 
-const Card = (props: TeamCard) => (
-  <div class="card fill officer-card">
-    <span class="badge outline officer-title">
-      {props.titleLines.map((line) => (
-        <>
-          {line}
-          <br />
-        </>
-      ))}
-    </span>
-    {props.image ? <img class="circle officer-photo" src={props.image} /> : null}
-    <h5 class="officer-name">
-      {props.nameLines.map((line) => (
-        <>
-          {line}
-          <br />
-        </>
-      ))}
-    </h5>
-  </div>
-);
+const lineText = (lines: string[]) => lines.join(" ");
+
+const personGridClass = (cardCount: number) => {
+  const columnCount = cardCount > 5 ? 4 : Math.max(cardCount, 1);
+  return `person-grid person-grid-${columnCount}`;
+};
+
+const Card = (props: TeamCard) => {
+  const name = lineText(props.nameLines);
+
+  return (
+    <article class={props.image ? "person-card" : "person-card text-only-person-card"}>
+      {props.image ? (
+        <img class="person-photo" src={props.image} alt={`${name} portrait`} />
+      ) : (
+        <div class="person-photo person-photo-placeholder" aria-hidden="true">
+          {props.nameLines.map((line) => line.charAt(0)).join("")}
+        </div>
+      )}
+      <div class="person-info">
+        <p class="person-title">{lineText(props.titleLines)}</p>
+        <h3>{name}</h3>
+      </div>
+    </article>
+  );
+};
 
 const officerYears: OfficerYear[] = ["2026-2027", "2025-2026"];
 
@@ -98,7 +103,6 @@ const officerCardsByYear: Record<OfficerYear, OfficerCardsByGroup> = {
       { titleLines: ["President"], nameLines: ["Iris", "Chen"], image: iris2025 },
       { titleLines: ["FRC Director"], nameLines: ["Archit", "Garg"], image: archit2025 },
       { titleLines: ["FTC Director"], nameLines: ["Aubrey", "Tipps"], image: aubrey2025 },
-
       { titleLines: ["Event Director"], nameLines: ["Varun", "Sanghavi"], image: varun2025 },
       { titleLines: ["Director of Information"], nameLines: ["Jining", "Liu"], image: jining2025 },
       { titleLines: ["Director of Outreach"], nameLines: ["Rayan", "Dange"], image: rayan2025 },
@@ -106,10 +110,8 @@ const officerCardsByYear: Record<OfficerYear, OfficerCardsByGroup> = {
     frc: [
       { titleLines: ["FRC Assistant", "Director"], nameLines: ["Shrika", "Prakash"], image: shrika2025 },
       { titleLines: ["Director of Finance"], nameLines: ["Arhaan", "Jafri"], image: arhaan2025 },
-
     ],
-    ftc: [
-    ],
+    ftc: [],
   },
 };
 
@@ -127,9 +129,6 @@ const mentorsCards: TeamCard[] = [
   { titleLines: ["Hardware / Software", "Mentor"], nameLines: ["Himanshu", "Save"] },
   { titleLines: ["FTC", "Coach"], nameLines: ["Krystal", "Nguyen"] },
   { titleLines: ["Impact", "Mentor"], nameLines: ["Rebecca", "Phillips"] },
-
-
-
 ];
 
 const Team: Component = () => {
@@ -143,118 +142,127 @@ const Team: Component = () => {
     ...selectedOfficerCards().ftc,
   ];
   const showSplitOfficerSections = () => selectedOfficerYear() === "2026-2027";
+  const visibleOfficerCards = () => showSplitOfficerSections() ? selectedOfficerCards().executive : selectedOfficerCardsFlat();
 
   return (
     <>
       <Nav />
-      <section>
-        <div class="item-top-center flex justify-center align-center w-100">
-          <h2>
-            <span class="txt-i txt-acc">Mentors</span>
-          </h2>
-        </div>
-        <div class="item-center flex col g-4">
-          <div id="officers-grid">
-            {mentorsCards.map((card) => (
-              <Card {...card} />
-            ))}
+      <main class="team-page">
+        <section class="page-hero compact-hero">
+          <div class="section-inner">
+            <div class="page-heading">
+              <p class="eyebrow">People</p>
+              <h1>Our Team</h1>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="exec-officers">
-        <div class="item-top-center flex col justify-center align-center w-100 g-3 officer-section-heading">
-          <div class="officer-heading">
-            <h2>
-              {selectedOfficerYear()}{" "}
-              <span class="txt-i txt-acc">
-                {showSplitOfficerSections() ? "Executive Officers" : "Officers"}
-              </span>
-            </h2>
-            <div class={showOfficerYears() ? "officer-year-dropdown open" : "officer-year-dropdown"}>
-              <button
-                class="officer-year-button"
-                aria-haspopup="menu"
-                aria-expanded={showOfficerYears()}
-                onclick={() => setShowOfficerYears(!showOfficerYears())}
-              >
-                {selectedOfficerYear()} {cheveron_down()}
-              </button>
-              {showOfficerYears() && (
-                <div class="officer-year-menu" role="menu">
-                  {officerYears.map((year) => (
-                    <button
-                      class={selectedOfficerYear() === year ? "active" : ""}
-                      role="menuitem"
-                      onclick={() => {
-                        setSelectedOfficerYear(year);
-                        setShowOfficerYears(false);
-                      }}
-                    >
-                      {year}
-                    </button>
+        <section class="content-section">
+          <div class="section-inner">
+            <div class="section-heading">
+              <p class="eyebrow">Mentors</p>
+              <h2>Mentors</h2>
+            </div>
+            <div class={personGridClass(mentorsCards.length)}>
+              {mentorsCards.map((card) => (
+                <Card {...card} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="exec-officers" class="content-section">
+          <div class="section-inner">
+            <div class="section-heading officer-heading">
+              <div>
+                <p class="eyebrow">Officers</p>
+                <h2>
+                  {selectedOfficerYear()} {showSplitOfficerSections() ? "Executive Officers" : "Officers"}
+                </h2>
+              </div>
+              <div class={showOfficerYears() ? "officer-year-dropdown open" : "officer-year-dropdown"}>
+                <button
+                  type="button"
+                  class="officer-year-button"
+                  aria-haspopup="menu"
+                  aria-expanded={showOfficerYears()}
+                  onclick={() => setShowOfficerYears(!showOfficerYears())}
+                >
+                  {selectedOfficerYear()} {cheveron_down()}
+                </button>
+                {showOfficerYears() && (
+                  <div class="officer-year-menu" role="menu">
+                    {officerYears.map((year) => (
+                      <button
+                        type="button"
+                        class={selectedOfficerYear() === year ? "active" : ""}
+                        role="menuitem"
+                        onclick={() => {
+                          setSelectedOfficerYear(year);
+                          setShowOfficerYears(false);
+                        }}
+                      >
+                        {year}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+            <div class={personGridClass(visibleOfficerCards().length)}>
+              {visibleOfficerCards().map((card) => (
+                <Card {...card} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {showSplitOfficerSections() && (
+          <>
+            <section class="content-section">
+              <div class="section-inner">
+                <div class="section-heading">
+                  <p class="eyebrow">FRC</p>
+                  <h2>{selectedOfficerYear()} FRC Officers</h2>
+                </div>
+                <div class={personGridClass(selectedOfficerCards().frc.length)}>
+                  {selectedOfficerCards().frc.map((card) => (
+                    <Card {...card} />
                   ))}
                 </div>
-              )}
-            </div>
-          </div>
-        </div>
-        <div class="item-center flex col g-4">
-          <div id="officers-grid">
-            {(showSplitOfficerSections() ? selectedOfficerCards().executive : selectedOfficerCardsFlat()).map((card) => (
-              <Card {...card} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {showSplitOfficerSections() && (
-        <>
-          <section>
-            <div class="item-top-center flex justify-center align-center w-100 officer-section-heading">
-              <h2>
-                {selectedOfficerYear()} <span class="txt-i txt-acc">FRC Officers</span>
-              </h2>
-            </div>
-            <div class="item-center flex col g-4">
-              <div id="officers-grid">
-                {selectedOfficerCards().frc.map((card) => (
-                  <Card {...card} />
-                ))}
               </div>
-            </div>
-          </section>
+            </section>
 
-          <section>
-            <div class="item-top-center flex justify-center align-center w-100 officer-section-heading">
-              <h2>
-                {selectedOfficerYear()} <span class="txt-i txt-acc">FTC Officers</span>
-              </h2>
-            </div>
-            <div class="item-center flex col g-4">
-              <div id="officers-grid">
-                {selectedOfficerCards().ftc.map((card) => (
-                  <Card {...card} />
-                ))}
+            <section class="content-section">
+              <div class="section-inner">
+                <div class="section-heading">
+                  <p class="eyebrow">FTC</p>
+                  <h2>{selectedOfficerYear()} FTC Officers</h2>
+                </div>
+                <div class={personGridClass(selectedOfficerCards().ftc.length)}>
+                  {selectedOfficerCards().ftc.map((card) => (
+                    <Card {...card} />
+                  ))}
+                </div>
               </div>
+            </section>
+          </>
+        )}
+
+        <section class="content-section">
+          <div class="section-inner">
+            <div class="section-heading">
+              <p class="eyebrow">Booster Club</p>
+              <h2>2026 Booster Club</h2>
             </div>
-          </section>
-        </>
-      )}
-      <section class="py-3">
-        <div class="item-top-center flex justify-center align-center w-100">
-          <h2>
-            2026 <span class="txt-i txt-acc">Booster Club</span>
-          </h2>
-        </div>
-        <div class="item-center flex col g-4">
-          <div id="officers-grid">
-            {boosterCards.map((card) => (
-              <Card {...card} />
-            ))}
+            <div class={personGridClass(boosterCards.length)}>
+              {boosterCards.map((card) => (
+                <Card {...card} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
       <Footer />
     </>
   );

@@ -71,4 +71,16 @@ const close = () => (
   </svg>
 );
 
-export { logo, menu, ref, cheveron_down, insta, youtube, github, close };
+const arrow_left = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+    <path d="M201.4 297.4C188.9 309.9 188.9 330.2 201.4 342.7L393.4 534.7C405.9 547.2 426.2 547.2 438.7 534.7C451.2 522.2 451.2 501.9 438.7 489.4L269.3 320L438.6 150.6C451.1 138.1 451.1 117.8 438.6 105.3C426.1 92.8 405.8 92.8 393.3 105.3L201.3 297.3z" />
+  </svg>
+);
+
+const arrow_right = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+    <path d="M438.6 342.6C451.1 330.1 451.1 309.8 438.6 297.3L246.6 105.3C234.1 92.8 213.8 92.8 201.3 105.3C188.8 117.8 188.8 138.1 201.3 150.6L370.7 320L201.4 489.4C188.9 501.9 188.9 522.2 201.4 534.7C213.9 547.2 234.2 547.2 246.7 534.7L438.7 342.7z" />
+  </svg>
+);
+
+export { logo, menu, ref, cheveron_down, insta, youtube, github, close, arrow_left, arrow_right };

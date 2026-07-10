@@ -1,8 +1,8 @@
 import { type Component } from "solid-js";
 import { useParams } from "@solidjs/router";
 
-import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import Nav from "../components/Nav";
 
 import { club_calendar_url, frc_calendar_url, ftc_calendar_url } from "../../config.json";
 
@@ -15,22 +15,38 @@ const Calendars: Component = () => {
     ftc: ftc_calendar_url,
   };
 
-  const calendarSrc = () => {
-    const type = (params.type ?? "club").toLowerCase();
-    return calendarMap[type] ?? club_calendar_url;
-  };
+  const activeType = () => (params.type ?? "club").toLowerCase();
+  const calendarSrc = () => calendarMap[activeType()] ?? club_calendar_url;
 
   return (
     <>
-      <section id="hero" class="vw-100 vh-100">
-        <Nav />
-        <div class="flex col align-center justify-center txt-center item-center g-4">
-          <iframe class="r-1" src={calendarSrc()}></iframe>
-        </div>
-      </section>
+      <Nav />
+      <main>
+        <section class="page-hero compact-hero">
+          <div class="section-inner">
+            <div class="page-heading">
+              <p class="eyebrow">Schedule</p>
+              <h1>Calendars</h1>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section calendar-section">
+          <div class="section-inner">
+            <div class="calendar-tabs" aria-label="Calendar selection">
+              <a class={activeType() === "club" ? "active" : ""} href="/calendars/club">Club Calendar</a>
+              <a class={activeType() === "frc" ? "active" : ""} href="/calendars/frc">FRC Calendar</a>
+              <a class={activeType() === "ftc" ? "active" : ""} href="/calendars/ftc">FTC Calendar</a>
+            </div>
+            <div class="calendar-frame">
+              <iframe title={`${activeType().toUpperCase()} calendar`} src={calendarSrc()}></iframe>
+            </div>
+          </div>
+        </section>
+      </main>
       <Footer />
     </>
   );
-}
+};
 
 export default Calendars;

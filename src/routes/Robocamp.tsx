@@ -1,25 +1,32 @@
 import type { Component } from "solid-js";
 
+import robocamp from "/imgs/robocamp.webp";
 import Footer from "../components/Footer";
 import Nav from "../components/Nav";
+
 const Robocamp: Component = () => {
   return (
     <>
-      <section id="hero">
-        <Nav />
-        <div class="item-center flex col txt-center align-center justify-center g-4 py-5">
-          <div>
-            <h1>Robocamp 2026</h1>
-            <p class="txt-light">Our fun robotics and STEM course.</p>
+      <Nav />
+      <main>
+        <section class="page-hero program-detail-hero">
+          <div class="section-inner hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Summer Robotics & STEM Camp</p>
+              <h1>Robocamp 2026</h1>
+              <p class="lede">Our fun robotics and STEM course.</p>
+              <div class="status-panel">
+                <p>Applications closed</p>
+                <small>Applications will reopen in late Spring of 2026.</small>
+              </div>
+            </div>
+
+            <div class="hero-media photo-media contain-media">
+              <img src={robocamp} alt="Robocamp students working on robotics" />
+            </div>
           </div>
-          <div class="flex col g-3">
-            <button class="outline">Applications closed</button>
-            <small>
-              Applications will reopen in late <br /> Spring of 2026.
-            </small>
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
       <Footer />
     </>
   );
