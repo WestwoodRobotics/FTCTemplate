@@ -13,6 +13,7 @@ import Calendars from "./routes/Calendars";
 import Team from "./routes/Team";
 import Outreach from "./routes/Outreach";
 import Sponsors from "./routes/Sponsors";
+import Awards from "./routes/Awards";
 
 const root = document.getElementById("root");
 
@@ -32,6 +33,7 @@ render(
       <Route path="/outreach" component={Outreach} />
       <Route path="/our-team" component={Team} />
       <Route path="/sponsors" component={Sponsors} />
+      <Route path="/awards" component={Awards} />
       <Route path="/resources" component={Resources} />
       <Route path="/calendar/:type" component={Calendars} />
       <Route path="/calendars/:type" component={Calendars} />

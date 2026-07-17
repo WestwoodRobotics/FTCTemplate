@@ -1374,6 +1374,107 @@ iframe {
   z-index: 999;
 }
 
+.awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.awards-team {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.awards-team-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-muted);
+  padding: 1.4rem 1.75rem;
+}
+
+.awards-team-header h2 {
+  margin-top: 0.3rem;
+  font-size: 1.6rem;
+}
+
+.awards-source-link {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.awards-rows {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0.5rem 0;
+}
+
+.awards-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.75rem 1.75rem;
+  font-family: var(--font-body);
+  transition: background-color 140ms ease;
+}
+
+.awards-row + .awards-row {
+  border-top: 1px solid var(--surface-muted);
+}
+
+.awards-row:hover {
+  background: var(--page);
+}
+
+.awards-year {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.awards-name {
+  color: var(--text);
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+.awards-event {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.awards-row.highlight .awards-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.awards-row.highlight .awards-name::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.06rem;
+}
+
+.awards-empty {
+  color: var(--muted);
+  font-family: var(--font-body);
+  padding: 1.1rem 1.75rem 1.4rem;
+}
+
 @media only screen and (max-width: 1100px) {
   .hero-grid,
   .story-row,
@@ -1405,6 +1506,22 @@ iframe {
   .footer-social,
   .footer-links {
     justify-content: flex-start;
+  }
+
+  .awards-row {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .awards-team-header,
+  .awards-empty {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .awards-event {
+    grid-column: 2;
   }
 }
 

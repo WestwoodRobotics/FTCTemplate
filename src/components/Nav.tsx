@@ -60,6 +60,7 @@ const Nav: Component = () => {
             </div>
           </div>
           <a href="/our-team">Our Team</a>
+          <a href="/awards">Awards</a>
           <a href="/sponsors">Sponsors</a>
         </div>
 
@@ -105,6 +106,7 @@ const Nav: Component = () => {
                 <a href="/frc" onclick={() => setShowModal(false)}>FRC</a>
                 <a href="/outreach" onclick={() => setShowModal(false)}>Outreach</a>
                 <a href="/robocamp" onclick={() => setShowModal(false)}>Robocamp</a>
+                <a href="/awards" onclick={() => setShowModal(false)}>Awards</a>
               </div>
               <div>
                 <p>Resources</p>
