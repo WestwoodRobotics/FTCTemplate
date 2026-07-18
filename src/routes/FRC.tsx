@@ -30,9 +30,15 @@ const FRC: Component = () => {
                   FIRST® Robotics Competition
                 </a>
                 ) team at Westwood Robotics. We've participated in FRC since 2008, and have gone from
-                working in a cramped garage to having our own workshop and class in Westwood High School.
-                In the offseason, we host local robotics tournaments and teach engineering and Lego
-                Robotics around Round Rock ISD.
+                working in a cramped garage to having our own workshop and class in Westwood High School. 
+                Through the years, we've been able to empower students through robotics while at the same time 
+                planting deep roots through our community by creating sustainable intiatives like MiniBots, Robocamp,
+                and RacconBot. Furthermore, we've mentored many students within the FIRST® community, 
+                and have advocated $350 million in district bonds to support thousands of more students.
+                During the offseason, we host local robotics tournaments and teach engineering and Lego
+                Robotics around Round Rock ISD. Through our commitment to engineering excellence, 
+                making an impact, and gracious professionalism, Orange Dynamite continues to be a leader 
+                in the FIRST® community and a source of pride for Westwood High School.
               </p>
             </div>
 
