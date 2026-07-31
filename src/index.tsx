@@ -5,13 +5,10 @@ import "./styles/index.css";
 
 import NotFound from "./routes/NotFound";
 import Index from "./routes/Index";
-import FRC from "./routes/FRC";
-import FTC from "./routes/FTC";
-import Robocamp from "./routes/Robocamp";
+import Robot from "./routes/Robot";
 import Resources from "./routes/Resources";
 import Calendars from "./routes/Calendars";
 import Team from "./routes/Team";
-import Outreach from "./routes/Outreach";
 import Sponsors from "./routes/Sponsors";
 import Awards from "./routes/Awards";
 
@@ -27,16 +24,12 @@ render(
   () => (
     <Router>
       <Route path="/" component={Index} />
-      <Route path="/frc" component={FRC} />
-      <Route path="/ftc" component={FTC} />
-      <Route path="/robocamp" component={Robocamp} />
-      <Route path="/outreach" component={Outreach} />
+      <Route path="/robot" component={Robot} />
       <Route path="/our-team" component={Team} />
       <Route path="/sponsors" component={Sponsors} />
       <Route path="/awards" component={Awards} />
       <Route path="/resources" component={Resources} />
-      <Route path="/calendar/:type" component={Calendars} />
-      <Route path="/calendars/:type" component={Calendars} />
+      <Route path="/calendar" component={Calendars} />
       <Route path="*paramName" component={NotFound} />
     </Router>
   ),

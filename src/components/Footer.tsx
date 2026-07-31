@@ -1,7 +1,7 @@
 import type { Component } from "solid-js";
 
-import { instagram_url, youtube_url, github_url } from "../../config.json";
 import { insta, youtube, github } from "../icons";
+import { team } from "../team.config";
 
 const Footer: Component = () => {
   return (
@@ -9,26 +9,39 @@ const Footer: Component = () => {
       <div class="footer-inner">
         <div class="footer-brand">
           <a href="/" class="brand-link">
-            <img src="/wwrobo.svg" alt="Westwood Robotics" class="nav-logo" />
-            <span>Westwood Robotics</span>
+            <img src="/wwrobo.svg" alt={team.name} class="nav-logo" />
+            <span>{team.name}</span>
           </a>
-          <small>© 2026 Westwood Robotics</small>
+          <small>
+            © {new Date().getFullYear()} {team.name}
+          </small>
           <small class="txt-light">All rights reserved.</small>
         </div>
 
         <div class="footer-links" aria-label="Footer links">
-          <a href="/ftc">FTC</a>
-          <a href="/frc">FRC</a>
-          <a href="/outreach">Outreach</a>
-          <a href="/our-team">Our Team</a>
-          <a href="/resources">Resources</a>
+          <a href="/robot">Robot</a>
+          <a href="/our-team">Team</a>
+          <a href="/awards">Awards</a>
           <a href="/sponsors">Sponsors</a>
+          <a href="/calendar">Calendar</a>
         </div>
 
         <div class="social-row footer-social">
-          <a href={instagram_url} target="_blank" rel="noopener noreferrer" aria-label="Instagram">{insta()}</a>
-          <a href={youtube_url} target="_blank" rel="noopener noreferrer" aria-label="YouTube">{youtube()}</a>
-          <a href={github_url} target="_blank" rel="noopener noreferrer" aria-label="GitHub">{github()}</a>
+          {team.instagram_url && (
+            <a href={team.instagram_url} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              {insta()}
+            </a>
+          )}
+          {team.youtube_url && (
+            <a href={team.youtube_url} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              {youtube()}
+            </a>
+          )}
+          {team.github_url && (
+            <a href={team.github_url} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              {github()}
+            </a>
+          )}
         </div>
       </div>
     </footer>

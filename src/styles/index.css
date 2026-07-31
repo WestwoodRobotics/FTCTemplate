@@ -42,8 +42,10 @@
   --muted: #5f6c73;
   --border: #d3dbe0;
   --border-strong: #aebbc3;
+  /* -- TEAM COLORS -- */
   --accent: #cb5627;
   --accent-dark: #963714;
+  /* -- */
   --meta: #8f4220;
   --nav-bg: #111719;
   --nav-border: #2b3338;
@@ -445,12 +447,17 @@ iframe {
   gap: 1rem;
 }
 
-.program-card img {
+.program-card img,
+.program-card-placeholder {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 6px;
   background: var(--surface);
   object-fit: cover;
+}
+
+.program-card-placeholder {
+  background: var(--surface-muted);
 }
 
 .program-card h3,
