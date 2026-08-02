@@ -2,6 +2,7 @@
 
 export const team = {
   name: "Team Name",
+  logo: "Team Logo",
   number: "Team Number",
   season: "2026–2027",
   school: "Westwood High School",
@@ -10,7 +11,7 @@ export const team = {
   email: "ftcteam@gmail.com",
   instagram_url: "https://www.instagram.com/",
   youtube_url: "https://www.youtube.com/",
-  github_url: "https://github.com/WestwoodRobotics",
+  github_url: "https://github.com/",
   calendar_url:
     "https://calendar.google.com/calendar/embed?src=westwood_robotics%40roundrockisd.org&ctz=America%2FChicago",
 
@@ -35,7 +36,22 @@ export const team = {
   ],
 
   members: [
-    { name: "Member", role: "Captain", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Captain", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+    { name: "Name", role: "Member", photo: "/imgs/members/member.jpg" },
+
   ],
 
   awards: [
@@ -96,13 +112,13 @@ export const team = {
     description:
       "Our current season robot, built and programmed by students for FIRST® Tech Challenge SEASON™.",
     images: [
-      { src: "/imgs/slingshot_robot.jpg", alt: "Team robot", label: "Robot" },
-      { src: "/imgs/team_photos/ftc_Group.png", alt: "Team photo", label: "Team" },
+      { src: "", alt: "Team robot", label: "Robot" },
+      { src: "", alt: "Team photo", label: "Team" },
     ],
   },
 
   hero: {
-    lede: "A student-run FTC team competing since YEAR @ Westwood High School, Austin, TX.",
-    image: "/imgs/team_photos/ftc_Group.png",
+    lede: "",
+    image: "",
   },
 };

@@ -24,7 +24,7 @@ const Awards: Component = () => {
                 >
                   FTC Events
                 </a>
-                .
+                .(PLACEHOLDER: This is slingshots awards, find your team awards on the westwoodrobots.org repo and update them here)
               </p>
             </div>
           </div>

@@ -10,7 +10,7 @@ const Nav: Component = () => {
     <nav class="site-nav">
       <div class="nav-inner">
         <a href="/" class="brand-link" aria-label={`${team.name} home`}>
-          <img src="/wwrobo.svg" alt={team.name} class="nav-logo" />
+          <img src="" alt={team.logo} class="nav-logo" />
           <span>
             {team.name} {team.number}
           </span>

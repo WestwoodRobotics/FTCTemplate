@@ -9,7 +9,7 @@ const Footer: Component = () => {
       <div class="footer-inner">
         <div class="footer-brand">
           <a href="/" class="brand-link">
-            <img src="/wwrobo.svg" alt={team.name} class="nav-logo" />
+            <img src="" alt={team.logo} class="nav-logo" />
             <span>{team.name}</span>
           </a>
           <small>
